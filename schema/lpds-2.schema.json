@@ -1,0 +1,304 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LPDS 2 — LockPost Dubbing Script (draft)",
+  "description": "Structure of an LPDS version 2 document. The schema checks structure and value forms; rules that span fields (end > start, frame grid, strictly increasing points, unique identifiers across the document) are in the specification and are not expressed here. Unknown fields are allowed where the specification requires them to be kept (§ 15.2). Draft: may change before the format is frozen.",
+  "type": "object",
+  "required": [
+    "lpds",
+    "meta",
+    "characters",
+    "parts",
+    "cues",
+    "retired"
+  ],
+  "properties": {
+    "lpds": {
+      "const": 2,
+      "description": "Format version (§ 15.1)."
+    },
+    "meta": {
+      "$ref": "#/$defs/meta"
+    },
+    "characters": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/character"
+      }
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/part"
+      }
+    },
+    "cues": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/cue"
+      }
+    },
+    "retired": {
+      "type": "object",
+      "description": "Retired cues: identifier -> its sourceId as it was, or {} (§ 12).",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/sourceId"
+      }
+    }
+  },
+  "$defs": {
+    "ticks": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Time in ticks, 705,600,000 per second (§ 3.1)."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{12}$",
+      "description": "Cue or character identifier: 12 lowercase hexadecimal digits (§ 13)."
+    },
+    "fps": {
+      "type": "object",
+      "required": [
+        "num",
+        "den"
+      ],
+      "properties": {
+        "num": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "den": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "description": "Frame rate as a rational number num/den (§ 6.1)."
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "sourceLanguage": {
+          "type": "string"
+        },
+        "fps": {
+          "$ref": "#/$defs/fps"
+        },
+        "duration": {
+          "$ref": "#/$defs/ticks"
+        },
+        "created": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scriptId": {
+          "type": "string",
+          "pattern": "^([0-9a-f]{32})?$"
+        },
+        "translator": {
+          "type": "string"
+        },
+        "adapter": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "programStartTimecode": {
+          "type": "string",
+          "pattern": "^([0-9]{2}:[0-9]{2}:[0-9]{2}[:;][0-9]{2,3})?$"
+        }
+      },
+      "description": "Document information (§ 6). A missing string field equals an empty one."
+    },
+    "character": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "actor": false
+      },
+      "description": "A character (§ 7). 'actor' is a removed field (§ 15.2)."
+    },
+    "part": {
+      "type": "object",
+      "required": [
+        "at"
+      ],
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/ticks"
+        },
+        "name": {
+          "type": "string"
+        },
+        "placed": {
+          "type": "object",
+          "required": [
+            "fps",
+            "at"
+          ],
+          "properties": {
+            "fps": {
+              "$ref": "#/$defs/fps"
+            },
+            "at": {
+              "$ref": "#/$defs/ticks"
+            }
+          }
+        }
+      },
+      "description": "A part: it lasts until the next part starts (§ 8)."
+    },
+    "text": {
+      "type": "object",
+      "properties": {
+        "original": {
+          "type": "string"
+        },
+        "translated": {
+          "type": "string"
+        },
+        "adapted": {
+          "type": "string"
+        },
+        "pivot": false
+      },
+      "description": "Text layers (§ 9.3); all optional. 'pivot' is a removed field (§ 15.2)."
+    },
+    "stretchPoint": {
+      "type": "object",
+      "required": [
+        "at",
+        "offset"
+      ],
+      "properties": {
+        "at": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Position in code points of 'adapted'."
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Ticks from the start of the cue."
+        }
+      }
+    },
+    "sourceId": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Format name -> identifier of the cue in that format (§ 9.7)."
+    },
+    "cue": {
+      "type": "object",
+      "required": [
+        "start",
+        "end",
+        "characters",
+        "text"
+      ],
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/ticks"
+        },
+        "end": {
+          "$ref": "#/$defs/ticks"
+        },
+        "characters": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "stretch": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stretchPoint"
+          }
+        },
+        "onScreen": {
+          "enum": [
+            "on",
+            "off",
+            "onOff",
+            "offOn"
+          ]
+        },
+        "forActor": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "sourceId": {
+          "$ref": "#/$defs/sourceId"
+        },
+        "derivedFrom": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "placed": {
+          "type": "object",
+          "required": [
+            "fps",
+            "start",
+            "end"
+          ],
+          "properties": {
+            "fps": {
+              "$ref": "#/$defs/fps"
+            },
+            "start": {
+              "$ref": "#/$defs/ticks"
+            },
+            "end": {
+              "$ref": "#/$defs/ticks"
+            }
+          }
+        },
+        "kind": false,
+        "revision": false,
+        "approvedAt": false,
+        "marks": false
+      },
+      "description": "A cue (§ 9). 'kind', 'revision', 'approvedAt' and 'marks' are removed fields (§ 15.2)."
+    }
+  }
+}

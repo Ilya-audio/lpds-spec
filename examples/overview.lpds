@@ -1,0 +1,71 @@
+{
+  "lpds": 2,
+  "meta": {
+    "title": "Title",
+    "language": "ru",
+    "sourceLanguage": "en",
+    "fps": {
+      "num": 30000,
+      "den": 1001
+    },
+    "duration": 474637363200,
+    "created": "2026-09-04T12:00:00Z",
+    "revision": 7,
+    "scriptId": "a3f1c07b92e84d5619bf0c73a8e21d40",
+    "translator": "Anna Petrova",
+    "adapter": "Anna Petrova",
+    "license": "CC-BY-SA-4.0",
+    "source": "Example Film © Example Pictures, CC BY 4.0",
+    "programStartTimecode": "10:00:00:00"
+  },
+  "characters": {
+    "8f14e45fceea": {
+      "name": "John",
+      "color": "#E49DD8"
+    }
+  },
+  "parts": [
+    {
+      "at": 0
+    },
+    {
+      "at": 265570905600,
+      "name": "12"
+    }
+  ],
+  "retired": {
+    "7c2a91e04f5b": {
+      "ttal": "039e31bd-15fa-4a8c-9d21-1f2b3c4d5e6f"
+    }
+  },
+  "cues": {
+    "c9f0f895fb98": {
+      "start": 272940027360,
+      "end": 273693420000,
+      "characters": [
+        "8f14e45fceea"
+      ],
+      "text": {
+        "original": "Captain Foster, please respond.",
+        "translated": "Капитан Фостер, ответьте, пожалуйста.",
+        "adapted": "Капитан Фостер, ответьте."
+      },
+      "stretch": [
+        {
+          "at": 8,
+          "offset": 220720500
+        },
+        {
+          "at": 17,
+          "offset": 591413222
+        }
+      ],
+      "onScreen": "on",
+      "forActor": "whispering",
+      "sourceId": {
+        "ttal": "039e31bd-15fa-4f41-8ef1-ad3754a7afee"
+      },
+      "derivedFrom": []
+    }
+  }
+}

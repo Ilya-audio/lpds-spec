@@ -1,0 +1,153 @@
+{
+  "lpds": 2,
+  "meta": {
+    "title": "Example: parts, overlap, chorus, split",
+    "language": "ru",
+    "sourceLanguage": "en",
+    "fps": {
+      "num": 25,
+      "den": 1
+    },
+    "duration": 84672000000,
+    "created": "2026-11-30T12:00:00Z",
+    "revision": 3,
+    "scriptId": "5e0c2a9d7b14f36a8c1e0d2b4f6a8c13",
+    "translator": "Anna Petrova",
+    "adapter": "Anna Petrova",
+    "license": "CC0-1.0",
+    "source": "Example material",
+    "programStartTimecode": "10:00:00:00"
+  },
+  "characters": {
+    "3b9d2f7a1c04": {
+      "name": "Mira",
+      "color": "#E49DD8"
+    },
+    "e6a1c8b20f57": {
+      "name": "Old Man",
+      "color": "#7FB3E0",
+      "notes": "hoarse voice"
+    }
+  },
+  "parts": [
+    {
+      "at": 0
+    },
+    {
+      "at": 21168000000,
+      "name": "1"
+    },
+    {
+      "at": 63504000000,
+      "name": "2"
+    }
+  ],
+  "retired": {
+    "d9e8f7a6b5c4": {
+      "srt": "12"
+    }
+  },
+  "cues": {
+    "0a1b2c3d4e5f": {
+      "start": 2822400000,
+      "end": 4515840000,
+      "characters": [
+        "e6a1c8b20f57"
+      ],
+      "text": {
+        "original": "Long ago…",
+        "translated": "Давным-давно…",
+        "adapted": "Давным-давно…"
+      },
+      "onScreen": "off",
+      "forActor": "(VO)"
+    },
+    "a1b2c3d4e5f6": {
+      "start": 22579200000,
+      "end": 24554880000,
+      "characters": [
+        "3b9d2f7a1c04"
+      ],
+      "text": {
+        "original": "I'm looking for someone.",
+        "translated": "Я кое-кого ищу.",
+        "adapted": "Я ищу кое-кого."
+      },
+      "stretch": [
+        {
+          "at": 6,
+          "offset": 705600000
+        }
+      ],
+      "sourceId": {
+        "srt": "11"
+      },
+      "acme:reviewed": true
+    },
+    "b7c8d9e0f1a2": {
+      "start": 24272640000,
+      "end": 26812800000,
+      "characters": [
+        "e6a1c8b20f57"
+      ],
+      "text": {
+        "original": "Someone? Out here?",
+        "translated": "Кого-то? Здесь?",
+        "adapted": "Кого-то? Тут?"
+      },
+      "onScreen": "offOn",
+      "forActor": "(laughs)",
+      "note": "check the laugh with the director"
+    },
+    "c3d4e5f6a7b8": {
+      "start": 28224000000,
+      "end": 29635200000,
+      "characters": [
+        "3b9d2f7a1c04",
+        "e6a1c8b20f57"
+      ],
+      "text": {
+        "original": "Now!",
+        "translated": "Сейчас!",
+        "adapted": "Сейчас!"
+      }
+    },
+    "f0e1d2c3b4a5": {
+      "start": 64915200000,
+      "end": 67173120000,
+      "characters": [
+        "e6a1c8b20f57"
+      ],
+      "text": {
+        "original": "You are not ready.",
+        "translated": "Ты не готова.",
+        "adapted": "Ты не готова."
+      },
+      "derivedFrom": [
+        "d9e8f7a6b5c4"
+      ]
+    },
+    "a5b4c3d2e1f0": {
+      "start": 67173120000,
+      "end": 69431040000,
+      "characters": [
+        "e6a1c8b20f57"
+      ],
+      "text": {
+        "original": "Not yet.",
+        "translated": "Пока нет.",
+        "adapted": "Пока нет."
+      },
+      "onScreen": "onOff",
+      "derivedFrom": [
+        "d9e8f7a6b5c4"
+      ]
+    },
+    "e2f3a4b5c6d7": {
+      "start": 73382400000,
+      "end": 74793600000,
+      "characters": [],
+      "text": {}
+    }
+  }
+}

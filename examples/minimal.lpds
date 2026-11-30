@@ -1,0 +1,34 @@
+{
+  "lpds": 2,
+  "meta": {
+    "title": "Example",
+    "language": "ru",
+    "sourceLanguage": "en",
+    "duration": 7056000000,
+    "created": "2026-11-25T10:00:00Z",
+    "revision": 1,
+    "scriptId": ""
+  },
+  "characters": {
+    "1a2b3c4d5e6f": {
+      "name": "Anna",
+      "color": "#7FB3E0"
+    }
+  },
+  "parts": [],
+  "retired": {},
+  "cues": {
+    "0f1e2d3c4b5a": {
+      "start": 705600000,
+      "end": 2116800000,
+      "characters": [
+        "1a2b3c4d5e6f"
+      ],
+      "text": {
+        "original": "Hello.",
+        "translated": "Привет.",
+        "adapted": "Привет."
+      }
+    }
+  }
+}
